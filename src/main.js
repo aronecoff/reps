@@ -52,7 +52,7 @@ let store = read()
 function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch { return {} } }
 store.history ||= {}; store.session ||= {}; store.readiness ||= {}; store.oura ||= {}; store.watch ||= {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(store)) } catch {} }
-function today() { return new Date().toISOString().slice(0, 10) }
+function today() { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-') }
 function round5(x) { return Math.max(5, Math.round(x / 5) * 5) }
 function hist(id, i) { return ((store.history[id] || {})[i]) || [] }
 function nextDay() { return store.lastFinished ? ORDER[(ORDER.indexOf(store.lastFinished) + 1) % ORDER.length] : 'push1' }
@@ -81,7 +81,9 @@ function parseRange(r) {
 }
 // Suggested weight + reps + a terse note for today.
 function prescribe(id, i, ex) {
-  const pr = parseRange(ex.r), h = hist(id, i), last = h[h.length - 1], rd = readiness().level
+  // Weightless sets (bodyweight, or the box left blank) are stored with w:null.
+  // Reading them as history made the next prescription 0 lb or 5 lb, so skip them.
+  const pr = parseRange(ex.r), h = hist(id, i).filter(e => e.w != null), last = h[h.length - 1], rd = readiness().level
   if (!last) return { weight: null, reps: pr.lo, note: 'set your weight' }
   const W = last.w, R = last.r, inc = ex.inc || 5
   let weight, reps, note
@@ -99,7 +101,7 @@ function prescribe(id, i, ex) {
 function insights() {
   const out = []
   for (const id of ORDER) DAYS[id].ex.forEach((ex, i) => {
-    const h = hist(id, i); if (h.length < 3) return
+    const h = hist(id, i).filter(e => e.w != null); if (h.length < 3) return
     const w = h.slice(-3).map(e => e.w)
     if (w[2] <= w[0] && h.slice(-3).map(e => e.r)[2] <= h.slice(-3).map(e => e.r)[0]) out.push(`${ex.n} has stalled — deload, swap, or add a set.`)
   })
@@ -199,7 +201,18 @@ function renderDay() {
 function wireDay() {
   appEl.querySelector('[data-back]').addEventListener('click', () => nav('home'))
   appEl.querySelector('[data-finish]').addEventListener('click', finishDay)
-  appEl.querySelector('[data-reset]').addEventListener('click', () => { delete store.session[active]; save(); render() })
+  const resetBtn = appEl.querySelector('[data-reset]')
+  let armed = false, armTimer
+  resetBtn.addEventListener('click', () => {
+    if (!armed) {
+      armed = true
+      resetBtn.textContent = 'Tap again to discard'
+      armTimer = setTimeout(() => { armed = false; resetBtn.textContent = 'Discard session' }, 4000)
+      return
+    }
+    clearTimeout(armTimer)
+    delete store.session[active]; save(); render()
+  })
 
   appEl.querySelectorAll('[data-check]').forEach(btn => btn.addEventListener('click', () => {
     const i = btn.dataset.check, row = btn.closest('.exrow')
@@ -207,8 +220,17 @@ function wireDay() {
     if (s[i] && s[i].done) { delete s[i]; row.classList.remove('done') }
     else {
       const ex = DAYS[active].ex[i], rx = prescribe(active, i, ex)
-      if (rx.weight == null && !(s[i] && s[i].w)) { row.classList.add('editing'); const wi = row.querySelector('.e-w'); if (wi) wi.focus(); return }
-      s[i] = { w: (s[i] && s[i].w != null) ? s[i].w : rx.weight, r: (s[i] && s[i].r) ? s[i].r : rx.reps, done: true }
+      // Honor whatever is typed in the row right now; tapping the ring used to
+      // discard it and log the prescription instead.
+      const wEl = row.querySelector('.e-w'), rEl = row.querySelector('.e-r')
+      const wTyped = wEl ? parseFloat(wEl.value) : NaN
+      const rTyped = rEl ? parseInt(rEl.value, 10) : NaN
+      if (rx.weight == null && !Number.isFinite(wTyped) && !(s[i] && s[i].w)) { row.classList.add('editing'); const wi = row.querySelector('.e-w'); if (wi) wi.focus(); return }
+      s[i] = {
+        w: Number.isFinite(wTyped) ? wTyped : ((s[i] && s[i].w != null) ? s[i].w : rx.weight),
+        r: Number.isFinite(rTyped) ? rTyped : ((s[i] && s[i].r) ? s[i].r : rx.reps),
+        done: true,
+      }
       row.classList.add('done'); row.classList.remove('editing')
     }
     updateTarget(row, i); save()
