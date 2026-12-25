@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0C0414">
+<meta name="color-scheme" content="dark">
+<title>Mobility routine</title>
+<meta name="description" content="All 10 drills, in order. About 15 minutes of video.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reps">
+<meta property="og:title" content="Mobility routine">
+<meta property="og:description" content="All 10 drills, in order. About 15 minutes of video.">
+<meta property="og:url" content="https://aronecoff.github.io/reps/routine/">
+<meta property="og:image" content="https://aronecoff.github.io/reps/routine/card.png?v=1">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mobility routine: ten numbered drills">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/reps/icon.svg">
+<link rel="apple-touch-icon" href="/reps/apple-touch-icon.png">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<style>
+  /* The same colors and type as the Reps app, which is always dark. */
+  :root {
+    --paper: #0C0414;
+    --surface: #150C20;
+    --raised: #231830;
+    --ink: #F4EFE4;
+    --muted: rgba(244, 239, 228, 0.6);
+    --faint: rgba(244, 239, 228, 0.45);
+    --hair: rgba(244, 239, 228, 0.08);
+    --sage: #8FA083;
+    --on-sage: #0C0414;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: calc(14px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right))
+             calc(40px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
+  }
+  p, h1, h2 { margin: 0; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  .label {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase;
+    color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  /* The video. Nothing is ever drawn over it. Two clips were filmed upright,
+     so the frame grows for them. YouTube asks for at least 200 by 200. On a
+     narrow phone that floor would also push the frame wider than the page,
+     which max-width stops. */
+  .stage {
+    position: relative; margin-top: 10px; border-radius: 16px; overflow: hidden;
+    background: #000; aspect-ratio: 16 / 9; min-height: 200px; max-width: 100%;
+  }
+  .stage.tall { aspect-ratio: auto; height: min(56vh, 177.78vw); height: min(56svh, 177.78vw); }
+  .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* The numbered title. It sits under the video and changes a moment before
+     each clip starts, which is what stands in for a title card. */
+  .band { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: start; margin-top: 16px; }
+  .big {
+    font-size: 56px; line-height: 0.92; font-weight: 700; letter-spacing: -0.02em;
+    color: var(--sage); font-variant-numeric: tabular-nums; min-width: 34px;
+  }
+  .band .label { color: var(--sage); }
+  h1 { font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; margin-top: 3px; }
+  .dose { font-size: 15px; color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: no-preference) {
+    .band.in { animation: in 0.35s ease-out; }
+    @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  }
+
+  .hint { font-size: 13px; color: var(--sage); margin-top: 12px; }
+  .hint a { font-weight: 600; margin-left: 6px; white-space: nowrap; }
+  .note { margin-top: 12px; }
+
+  .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .btn {
+    min-height: 48px; border: 0; border-radius: 14px; background: var(--raised);
+    color: var(--ink); font-size: 15px; font-weight: 600;
+  }
+  .btn.go { background: var(--sage); color: var(--on-sage); }
+  .btn:disabled { opacity: 0.35; cursor: default; }
+  .btn:active:not(:disabled) { opacity: 0.8; }
+
+  .group { margin-top: 24px; background: var(--surface); border-radius: 16px; padding: 16px 16px 4px; }
+  .group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .group h2 { font-size: 17px; font-weight: 600; }
+  .group-time { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .group-sub { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
+  .row {
+    display: flex; align-items: center; gap: 14px; width: 100%; min-height: 62px;
+    padding: 10px 0; background: none; border: 0; border-top: 1px solid var(--hair); text-align: left;
+  }
+  .num {
+    flex: none; width: 28px; height: 28px; border-radius: 50%;
+    border: 1.5px solid var(--faint); color: var(--muted);
+    display: grid; place-items: center;
+    font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .row[aria-current="true"] .num { background: var(--sage); border-color: var(--sage); color: var(--on-sage); }
+  .row-text { flex: 1; min-width: 0; }
+  .row-name { display: block; font-size: 16px; line-height: 1.3; }
+  .row-dose { display: block; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .row-len { flex: none; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  footer { font-size: 12px; line-height: 1.6; color: var(--muted); margin-top: 24px; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <p class="label" id="count">Mobility routine</p>
+
+  <div class="stage" id="stage"><div id="player"></div></div>
+
+  <div class="band" id="band" aria-live="polite">
+    <p class="big" id="big">1</p>
+    <div>
+      <p class="label" id="kicker">Every day</p>
+      <h1 id="title">Mobility routine</h1>
+      <p class="dose" id="dose">All 10 drills, in order</p>
+    </div>
+  </div>
+
+  <p class="hint" id="hint" role="status"><span id="hint-text">Tap play once. The rest follow on their own.</span><a id="hint-link" target="_blank" rel="noopener" hidden>Open on YouTube</a></p>
+  <p class="note" id="note"></p>
+
+  <div class="nav">
+    <button class="btn" id="prev" type="button" disabled>Back</button>
+    <button class="btn go" id="next" type="button">Next</button>
+  </div>
+
+  <div id="list"></div>
+
+  <noscript><p class="note">This page needs JavaScript to play the videos.</p></noscript>
+  <footer>
+    Videos play from YouTube and belong to their creators.<br>
+    <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms</a>
+    ·
+    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  // One entry per clip, in the order the Reps app lists the drills.
+  //   start, end  seconds into the YouTube video. end: 0 plays to the end.
+  //   dur         the whole video's length, used to tell the clip from an ad.
+  //   len         how long the clip runs here.
+  // The trims cut end cards, and the parts of a video that show a harder or a
+  // different version than the drill, or give a different amount to do. Each
+  // one lands in a pause between sentences.
+  const CLIPS = [
+    { n: 1, name: "Hip hinge practice", dose: "2 × 8 slow",
+      id: "w8eO7BepUGc", start: 0, end: 0, dur: 71, len: 71, tall: true,
+      note: "Hips back toward your heels. Stop before your lower back rounds, or at any pain." },
+    { n: 2, name: "Sciatic nerve glide", dose: "10 slow / side",
+      id: "8dcefP9kkW8", start: 100, end: 145, dur: 221, len: 45,
+      note: "Keep it moving, with no holding, and go smaller at any tingling or burning. If that does not settle, stop and skip drills 3, 7 and 10 today." },
+    { n: 3, name: "Lying hamstring stretch", dose: "3 × 30s / side",
+      id: "RxEd4pN7CDs", start: 0, end: 35, dur: 41, len: 35,
+      note: "The video holds behind the thigh and pulls the leg closer. You use a belt behind the calf, keep the thigh still, and straighten the knee. Tingling or burning: bend the knee more, and stop for today if that does not clear it." },
+    { n: 4, name: "Half-kneeling hip-flexor stretch", dose: "2 × 20-30s / side",
+      id: "gGdqD7faGq8", start: 0, end: 0, dur: 49, len: 49,
+      note: "Squeeze the glute on the kneeling side and tip your belt buckle up, then shift forward slightly. Stop if the front of the hip pinches." },
+    { n: 5, name: "90/90 hip switches", dose: "6-10 slow reps",
+      id: "HUZimFZJZWU", start: 0, end: 57.1, dur: 152, len: 57,
+      note: "Slow switches, hands on the floor behind you. Never force a knee toward the floor." },
+    { n: 6, part: 1, name: "Ankle rocks", dose: "10 / side",
+      full: "Ankle rocks, then straight-knee calf", fullDose: "10 / side + 30s hold",
+      id: "uippmmTdoWw", start: 0, end: 0, dur: 49, len: 49,
+      note: "The video aims the knee at a box. A wall works, or nothing at all. Stop before the heel rises or the ankle pinches." },
+    { n: 6, part: 2, name: "Straight-knee calf", dose: "30s hold / side",
+      id: "EFnLllHNbQQ", start: 0, end: 23, dur: 30, len: 23,
+      note: "Back knee straight, heel down, lean in as one piece. If that foot tingles, bend the knee a little." },
+    { n: 7, name: "Toe-touch practice", dose: "3 reps · 5s hold",
+      id: "SKbYD-Yidfs", start: 0, end: 0, dur: 44, len: 44, tall: true,
+      note: "The video rests the head on a stool with the hands on the floor. Start higher, with your hands on the couch, and keep your knees bent. Stop at tingling or pain. Skip it in your first hour awake." },
+    { n: 8, strength: true, name: "Dead bugs", dose: "2 × 5 / side",
+      id: "g_BYB0R-4Ws", start: 0, end: 90, dur: 98, len: 90,
+      note: "The video asks for 3 sets of 10 to 12. Yours is 2 × 5 a side. Make it smaller if your lower back starts lifting off the floor." },
+    { n: 9, strength: true, name: "Glute bridges", dose: "2 × 8 · 3s hold",
+      id: "0egdlgcgtUE", start: 0, end: 48.35, dur: 71, len: 48,
+      note: "Squeeze your glutes and hold 3 seconds at the top. Straight is enough, so don't arch. Stop if it hurts your back or sends anything down your leg." },
+    { n: 10, strength: true, name: "Backpack Romanian deadlifts", dose: "2 × 8 · when ready",
+      id: "5bJEigM5iVg", start: 0, end: 396, dur: 431, len: 396,
+      note: "Watch this one to learn how a hinge should feel. Do not start the lift until you pass the checks listed in Reps. The video uses a barbell and lowers to the shins. Yours is a backpack, and it stops at the knees for now." },
+  ];
+  const TOTAL = CLIPS[CLIPS.length - 1].n;
+  const HOLD_MS = 2500;     // the next number and name show this long before the clip starts itself
+  const NUDGE_MS = 3500;    // then, if nothing is playing, ask for a tap
+  const QUIET_MS = 300;     // news from the player this soon after a change is about the old clip
+  const API_WAIT_MS = 15000;
+  const FIRST_HINT = 'Tap play once. The rest follow on their own.';
+  const DEAD_HINT = 'The videos did not load. Check your connection and reload.';
+
+  // ?quick=6 plays only the last 6 seconds of each clip. It is for checking
+  // every hand-off in a minute after a video is swapped. Nothing links to it.
+  const quick = Math.floor(Number(new URLSearchParams(location.search).get('quick')) || 0);
+  if (quick > 0) {
+    for (const c of CLIPS) c.start = Math.max(c.start, (c.end || c.dur) - quick);
+  }
+
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage'), band = $('band'), count = $('count');
+  const big = $('big'), kicker = $('kicker'), title = $('title'), dose = $('dose');
+  const hint = $('hint'), hintText = $('hint-text'), hintLink = $('hint-link');
+  const note = $('note'), prev = $('prev'), next = $('next');
+
+  let player = null;
+  let ready = false;        // the YouTube player answers
+  let dead = false;         // YouTube never loaded: the page offers a link instead
+  let finished = false;     // the last clip has ended
+  let idx = indexFromHash();
+  let madeIdx = -1;         // the clip the player was created with
+  let sawPlaying = false;   // something has played since the last change
+  let inRange = false;      // the clip's clock has been seen inside its trim
+  let quietUntil = 0;
+  let wantStart = false;    // the cued clip is waiting to start by itself
+  let stageSeen = true;     // at least half the player is on screen
+  let holdTimer = 0, nudgeTimer = 0;
+
+  // #3 opens on drill 3, and #6b on the second half of drill 6.
+  function indexFromHash() {
+    const m = /^#(\d+)(b)?$/.exec(location.hash);
+    if (!m) return 0;
+    const at = CLIPS.findIndex((c) => c.n === Number(m[1]) && (m[2] ? c.part === 2 : true));
+    return at < 0 ? 0 : at;
+  }
+
+  function clock(s) {
+    return Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+  }
+
+  function watchURL(c) {
+    return 'https://www.youtube.com/watch?v=' + c.id + (c.start ? '&t=' + Math.floor(c.start) + 's' : '');
+  }
+
+  function range(c) {
+    const r = { videoId: c.id, startSeconds: c.start };
+    if (c.end) r.endSeconds = c.end;
+    return r;
+  }
+
+  // The one line under the video. An empty message hides it.
+  function say(text, link) {
+    hintText.textContent = text || '';
+    if (link) hintLink.href = link;
+    hintLink.hidden = !link;
+    hint.hidden = !text;
+  }
+
+  // ---- the list ----------------------------------------------------------
+
+  const rows = [];
+  function buildList() {
+    const groups = [
+      { name: 'Every day', sub: 'Ease off at tingling, stop at pain. Numbness, weakness or pain below the knee: get it checked.', clips: CLIPS.filter((c) => !c.strength) },
+      { name: 'Strength', sub: 'Monday, Wednesday, Friday', clips: CLIPS.filter((c) => c.strength) },
+    ];
+    const list = $('list');
+    for (const g of groups) {
+      const box = document.createElement('section');
+      box.className = 'group';
+      const head = document.createElement('div');
+      head.className = 'group-head';
+      const h = document.createElement('h2');
+      h.textContent = g.name;
+      const time = document.createElement('span');
+      time.className = 'group-time';
+      time.textContent = Math.round(g.clips.reduce((s, c) => s + c.len, 0) / 60) + ' min of video';
+      head.append(h, time);
+      const sub = document.createElement('p');
+      sub.className = 'group-sub';
+      sub.textContent = g.sub;
+      box.append(head, sub);
+
+      // One row per drill. The two ankle clips share a row.
+      for (const n of [...new Set(g.clips.map((c) => c.n))]) {
+        const mine = g.clips.filter((c) => c.n === n);
+        const first = mine[0];
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'row';
+        const num = document.createElement('span');
+        num.className = 'num';
+        num.textContent = String(n);
+        const text = document.createElement('span');
+        text.className = 'row-text';
+        const nm = document.createElement('span');
+        nm.className = 'row-name';
+        nm.textContent = first.full || first.name;
+        const ds = document.createElement('span');
+        ds.className = 'row-dose';
+        ds.textContent = first.fullDose || first.dose;
+        text.append(nm, ds);
+        const len = document.createElement('span');
+        len.className = 'row-len';
+        len.textContent = clock(mine.reduce((s, c) => s + c.len, 0));
+        row.append(num, text, len);
+        row.addEventListener('click', () => pick(CLIPS.indexOf(first)));
+        box.append(row);
+        rows.push({ n, el: row });
+      }
+      list.append(box);
+    }
+  }
+
+  // ---- what is on screen -------------------------------------------------
+
+  function render() {
+    const c = CLIPS[idx];
+    const last = idx === CLIPS.length - 1;
+    count.textContent = 'Mobility routine · ' + c.n + ' of ' + TOTAL;
+    big.textContent = String(c.n);
+    kicker.textContent = (c.strength ? 'Strength days' : 'Every day') + (c.part ? ' · part ' + c.part + ' of 2' : '');
+    title.textContent = c.name;
+    dose.textContent = c.dose;
+    note.textContent = c.note;
+    stage.classList.toggle('tall', !!c.tall);
+    prev.disabled = idx === 0;
+    next.textContent = last ? 'Start over' : 'Next';
+    for (const r of rows) {
+      if (r.n === c.n) r.el.setAttribute('aria-current', 'true');
+      else r.el.removeAttribute('aria-current');
+    }
+    band.classList.remove('in');
+    void band.offsetWidth;  // lets the small entrance run again
+    band.classList.add('in');
+  }
+
+  // ---- changing clip -----------------------------------------------------
+
+  function change(i) {
+    idx = i;
+    finished = false;
+    sawPlaying = false;
+    inRange = false;
+    wantStart = false;
+    quietUntil = performance.now() + QUIET_MS;
+    clearTimeout(holdTimer);
+    clearTimeout(nudgeTimer);
+    render();
+  }
+
+  // A tap on Back, Next or a row. The tap is what lets the clip start.
+  function pick(i) {
+    if (i < 0 || i >= CLIPS.length) return;
+    change(i);
+    const c = CLIPS[i];
+    if (dead) { say(DEAD_HINT, watchURL(c)); return; }
+    if (!ready) return;  // the player takes the current clip once it answers
+    if (!stageSeen) window.scrollTo(0, 0);
+    say('');
+    player.loadVideoById(range(c));
+    nudgeLater();
+  }
+
+  // The clip before this one finished on its own. The next one is put in
+  // place, its number and name show for a moment, and then it starts.
+  function follow() {
+    if (idx >= CLIPS.length - 1) {
+      finished = true;
+      // YouTube stops at the trim by itself, unless a seek went past it.
+      try { if (player.getPlayerState() === 1) player.pauseVideo(); } catch (e) {}
+      say('That is all ' + TOTAL + '.');
+      return;
+    }
+    change(idx + 1);
+    player.cueVideoById(range(CLIPS[idx]));
+    holdTimer = setTimeout(() => { wantStart = true; tryStart(); }, HOLD_MS);
+  }
+
+  // Starts the waiting clip, but only while the video can be seen. With the
+  // video mostly off screen it says so, because the wait would look like a stall.
+  function tryStart() {
+    if (!wantStart || sawPlaying) return;
+    if (document.visibilityState !== 'visible') return;
+    if (!stageSeen) { say('Scroll up to the video to keep going.'); return; }
+    wantStart = false;
+    say('');
+    player.playVideo();
+    nudgeLater();
+  }
+
+  // Asks for a tap if the clip has not started. A clip that is still loading
+  // gets a little longer first, so the ask does not flash on a slow connection.
+  function nudgeLater(waited) {
+    clearTimeout(nudgeTimer);
+    nudgeTimer = setTimeout(() => {
+      if (sawPlaying) return;
+      let s;
+      try { s = player.getPlayerState(); } catch (e) {}
+      if (s === 3 && !(waited >= 6)) nudgeLater((waited || 0) + 1);
+      else say('Tap play to keep going.');
+    }, waited ? 1000 : NUDGE_MS);
+  }
+
+  function markPlaying() {
+    sawPlaying = true;
+    wantStart = false;
+    clearTimeout(nudgeTimer);
+    if (!finished) say('');
+  }
+
+  // The player answers from memory, and for a moment after a change that
+  // memory is still about the clip before. True while it names another clip.
+  function stale() {
+    let u = '';
+    try { u = String(player.getVideoUrl() || ''); } catch (e) { return false; }
+    const mine = CLIPS[idx].id;
+    return CLIPS.some((c) => c.id !== mine && u.indexOf(c.id) >= 0);
+  }
+
+  // True unless the player says it is showing something of another length,
+  // which is what an ad before a clip looks like from here.
+  function isTheClip() {
+    let d;
+    try { d = player.getDuration(); } catch (e) { return true; }
+    if (typeof d !== 'number' || !(d > 0)) return true;
+    return Math.abs(d - CLIPS[idx].dur) < 3;
+  }
+
+  // ---- the player --------------------------------------------------------
+
+  function onReady() {
+    ready = true;
+    clearTimeout(apiTimer);
+    if (dead) { dead = false; say(FIRST_HINT); }
+    // A row tapped while the player was still loading.
+    if (idx !== madeIdx) player.cueVideoById(range(CLIPS[idx]));
+  }
+
+  function onState(e) {
+    if (performance.now() < quietUntil) return;
+    if (e.data === 1) { if (!stale()) markPlaying(); }
+    else if (e.data === 0 && sawPlaying && !finished && isTheClip()) follow();
+  }
+
+  function onError() {
+    clearTimeout(holdTimer);
+    clearTimeout(nudgeTimer);
+    wantStart = false;
+    say('This one will not play here.', watchURL(CLIPS[idx]));
+  }
+
+  function onBlocked() {
+    if (!sawPlaying) say('Tap play to keep going.');
+  }
+
+  function giveUp() {
+    if (ready || dead) return;
+    dead = true;
+    say(DEAD_HINT, watchURL(CLIPS[idx]));
+  }
+
+  // One player for the whole page. Every clip plays in it, so the single tap
+  // that starts the first clip keeps counting for the ones after it.
+  window.onYouTubeIframeAPIReady = () => {
+    const c = CLIPS[idx];
+    madeIdx = idx;
+    const vars = { playsinline: 1, rel: 0 };
+    // These two take whole seconds only.
+    if (c.start) vars.start = Math.floor(c.start);
+    if (c.end) vars.end = Math.ceil(c.end);
+    player = new YT.Player('player', {
+      width: '100%',
+      height: '100%',
+      videoId: c.id,
+      playerVars: vars,
+      events: { onReady: onReady, onStateChange: onState, onError: onError, onAutoplayBlocked: onBlocked },
+    });
+  };
+  const api = document.createElement('script');
+  api.src = 'https://www.youtube.com/iframe_api';
+  api.onerror = giveUp;
+  document.head.append(api);
+  const apiTimer = setTimeout(giveUp, API_WAIT_MS);
+
+  // Watches the player five times a second. It notices a clip that has started
+  // or ended even if the player never said so, and it ends each clip at its
+  // trim. YouTube stops at the same mark by itself, and whichever notices
+  // first moves on. The clock is trusted only once it has been seen inside the
+  // trim, because right after a change it can still be reporting the clip before.
+  setInterval(() => {
+    if (!ready || finished || performance.now() < quietUntil) return;
+    let s, t, d;
+    try { s = player.getPlayerState(); t = player.getCurrentTime(); d = player.getDuration(); } catch (e) { return; }
+    if (stale()) return;
+    if (s === 0 && sawPlaying && isTheClip()) { follow(); return; }
+    if (s !== 1) return;
+    if (!sawPlaying) markPlaying();
+    const c = CLIPS[idx];
+    if (!c.end) return;
+    if (typeof t !== 'number' || typeof d !== 'number' || Math.abs(d - c.dur) >= 3) return;
+    if (!inRange) {
+      if (t >= c.start - 3 && t < c.end - 0.5) inRange = true;
+      return;
+    }
+    if (t >= c.end - 0.25) follow();
+  }, 200);
+
+  // A clip never starts by itself while the video is off screen or the page
+  // is in the background. It waits, and starts when the video is back.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      const e = entries[entries.length - 1];
+      stageSeen = e.isIntersecting && e.intersectionRatio >= 0.5;
+      if (stageSeen) tryStart();
+    }, { threshold: [0, 0.5, 1] }).observe(stage);
+  }
+  document.addEventListener('visibilitychange', tryStart);
+
+  // ---- controls ----------------------------------------------------------
+
+  window.addEventListener('hashchange', () => { const i = indexFromHash(); if (i !== idx) pick(i); });
+  prev.addEventListener('click', () => pick(idx - 1));
+  next.addEventListener('click', () => pick(idx === CLIPS.length - 1 ? 0 : idx + 1));
+
+  buildList();
+  render();
+})();
+</script>
+</body>
+</html>
