@@ -235,6 +235,7 @@
   let madeIdx = -1;         // the clip the player was created with
   let sawPlaying = false;   // something has played since the last change
   let inRange = false;      // the clip's clock has been seen inside its trim
+  let lastT = 0;            // where that clock stood at the last look, while playing
   let quietUntil = 0;
   let wantStart = false;    // the cued clip is waiting to start by itself
   let stageSeen = true;     // at least half the player is on screen
@@ -356,6 +357,7 @@
     finished = false;
     sawPlaying = false;
     inRange = false;
+    lastT = 0;
     wantStart = false;
     quietUntil = performance.now() + QUIET_MS;
     clearTimeout(holdTimer);
@@ -508,16 +510,24 @@
     try { s = player.getPlayerState(); t = player.getCurrentTime(); d = player.getDuration(); } catch (e) { return; }
     if (stale()) return;
     if (s === 0 && sawPlaying && isTheClip()) { follow(); return; }
-    if (s !== 1) return;
-    if (!sawPlaying) markPlaying();
+    // Once it has stopped, going back to the start is the viewer's own doing.
+    if (s !== 1 && s !== 3) { lastT = 0; return; }
+    if (s === 1 && !sawPlaying) markPlaying();
     const c = CLIPS[idx];
-    if (!c.end) return;
     if (typeof t !== 'number' || typeof d !== 'number' || Math.abs(d - c.dur) >= 3) return;
+    const end = c.end || d;
+    // Some visits get YouTube's other player, the one for Shorts. It starts a
+    // clip over instead of ending it, and does not always say so. The clock
+    // shows it: from the clip's last moments straight back to its start.
+    if (lastT > end - 1.5 && t < lastT - 1 && t < c.start + 2) { follow(); return; }
+    // While it loads only going back counts, so scrubbing to the end and back is no restart.
+    if (s !== 1) { lastT = Math.min(lastT, t); return; }
     if (!inRange) {
-      if (t >= c.start - 3 && t < c.end - 0.5) inRange = true;
+      if (t >= c.start - 3 && t < end - 0.5) inRange = true;
       return;
     }
-    if (t >= c.end - 0.25) follow();
+    lastT = t;
+    if (c.end && t >= c.end - 0.25) follow();
   }, 200);
 
   // A clip never starts by itself while the video is off screen or the page
