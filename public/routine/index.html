@@ -7,11 +7,11 @@
 <meta name="theme-color" content="#0C0414">
 <meta name="color-scheme" content="dark">
 <title>Mobility routine</title>
-<meta name="description" content="All 10 drills, in order. About 15 minutes of video.">
+<meta name="description" content="All 10 drills, in order. Under 5 minutes of video.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Reps">
 <meta property="og:title" content="Mobility routine">
-<meta property="og:description" content="All 10 drills, in order. About 15 minutes of video.">
+<meta property="og:description" content="All 10 drills, in order. Under 5 minutes of video.">
 <meta property="og:url" content="https://aronecoff.github.io/reps/routine/">
 <meta property="og:image" content="https://aronecoff.github.io/reps/routine/card.png?v=1">
 <meta property="og:image:type" content="image/png">
@@ -165,52 +165,56 @@
 
   // One entry per clip, in the order the Reps app lists the drills.
   //   start, end  seconds into the YouTube video. end: 0 plays to the end.
-  //   dur         the whole video's length, used to tell the clip from an ad.
+  //   dur         the whole video's exact length, used to tell the clip from an ad.
   //   len         how long the clip runs here.
-  // The trims cut end cards, and the parts of a video that show a harder or a
-  // different version than the drill, or give a different amount to do. Each
-  // one lands in a pause between sentences.
+  //   subs        a clip in another language that has its own English subtitles.
+  //   noSubs      a clip YouTube has no subtitles for, so nothing can be turned off on it.
+  // Every clip was picked by checking its picture against the written drill,
+  // second by second. The trims leave out title cards, wrong-form examples, and
+  // any part that shows a harder or a different version than the drill, or
+  // gives a different amount to do. Each one lands in a pause between sentences.
   const CLIPS = [
     { n: 1, name: "Hip hinge practice", dose: "2 × 8 slow",
-      id: "w8eO7BepUGc", start: 0, end: 0, dur: 71, len: 71, tall: true,
+      id: "w8eO7BepUGc", start: 29, end: 56.2, dur: 70.98, len: 27, tall: true,
       note: "Hips back toward your heels. Stop before your lower back rounds, or at any pain." },
     { n: 2, name: "Sciatic nerve glide", dose: "10 slow / side",
-      id: "8dcefP9kkW8", start: 100, end: 145, dur: 221, len: 45,
-      note: "Keep it moving, with no holding, and go smaller at any tingling or burning. If that does not settle, stop and skip drills 3, 7 and 10 today." },
+      id: "yjOvGdMnnfs", start: 5.7, end: 0, dur: 17.88, len: 12, noSubs: true,
+      note: "Toes point away as the knee straightens. Go slower than the video, about two seconds each way without stopping, and start bending the knee before your toes come back. Stay short of any strong pull, and go smaller at any tingling or burning. If that does not settle, stop and skip drills 3, 7 and 10 today." },
     { n: 3, name: "Lying hamstring stretch", dose: "3 × 30s / side",
-      id: "RxEd4pN7CDs", start: 0, end: 35, dur: 41, len: 35,
-      note: "The video holds behind the thigh and pulls the leg closer. You use a belt behind the calf, keep the thigh still, and straighten the knee. Tingling or burning: bend the knee more, and stop for today if that does not clear it." },
+      id: "Dcz0mca2Ets", start: 73.2, end: 85.2, dur: 192.62, len: 12,
+      note: "It is in Japanese, so go by the picture: belt or towel just above the ankle, other foot flat, then slowly straighten the knee. Yours can stay much more bent. Stop at about a 4 out of 10 stretch and hold 30 seconds. Tingling, burning, back pain, or a pull in your buttock or below the knee: bend the knee more, and stop for today if that does not clear it." },
     { n: 4, name: "Half-kneeling hip-flexor stretch", dose: "2 × 20-30s / side",
-      id: "gGdqD7faGq8", start: 0, end: 0, dur: 49, len: 49,
-      note: "Squeeze the glute on the kneeling side and tip your belt buckle up, then shift forward slightly. Stop if the front of the hip pinches." },
+      id: "bobYwnO4ATA", start: 0, end: 0, dur: 21.4, len: 21,
+      note: "The video leaves out two things: pad your knee, and squeeze the glute on that side as your tailbone tucks under. Shift forward only slightly. Stop if the front of the hip pinches." },
     { n: 5, name: "90/90 hip switches", dose: "6-10 slow reps",
-      id: "HUZimFZJZWU", start: 0, end: 57.1, dur: 152, len: 57,
-      note: "Slow switches, hands on the floor behind you. Never force a knee toward the floor." },
+      id: "yyohYGevPt8", start: 0, end: 0, dur: 22.36, len: 22, tall: true,
+      note: "The video calls these windshield wipers. Same move: slow switches, feet wide, hands on the floor behind you. Never force a knee toward the floor, and stop at any pain deep in the buttock or down the leg." },
     { n: 6, part: 1, name: "Ankle rocks", dose: "10 / side",
       full: "Ankle rocks, then straight-knee calf", fullDose: "10 / side + 30s hold",
-      id: "uippmmTdoWw", start: 0, end: 0, dur: 49, len: 49,
+      id: "uippmmTdoWw", start: 5, end: 35, dur: 48.92, len: 30, noSubs: true,
       note: "The video aims the knee at a box. A wall works, or nothing at all. Stop before the heel rises or the ankle pinches." },
     { n: 6, part: 2, name: "Straight-knee calf", dose: "30s hold / side",
-      id: "EFnLllHNbQQ", start: 0, end: 23, dur: 30, len: 23,
-      note: "Back knee straight, heel down, lean in as one piece. If that foot tingles, bend the knee a little." },
+      id: "y01ri_43G50", start: 2.6, end: 28.4, dur: 34.18, len: 26, noSubs: true,
+      note: "Take a shorter step back than this at first, so your heel stays down. Back knee straight, lean in as one piece. If your back foot tingles, bend that knee a little. If it keeps tingling, stop." },
     { n: 7, name: "Toe-touch practice", dose: "3 reps · 5s hold",
-      id: "SKbYD-Yidfs", start: 0, end: 0, dur: 44, len: 44, tall: true,
-      note: "The video rests the head on a stool with the hands on the floor. Start higher, with your hands on the couch, and keep your knees bent. Stop at tingling or pain. Skip it in your first hour awake." },
+      id: "A5JO5bpycD0", start: 94.8, end: 136.5, dur: 296.7, len: 42, subs: true,
+      note: "It is in French, and the hands start on a stool. Bend your knees a lot before you put your hands on the couch. Then follow the numbers: 1 bend your knees, 2 hips back, 3 hips up, 4 straighten your knees a little. Keep a clear bend in your knees, hold 5 seconds, bend your knees again, then stand up. Stop at tingling or pain. Skip it in your first hour awake." },
     { n: 8, strength: true, name: "Dead bugs", dose: "2 × 5 / side",
-      id: "g_BYB0R-4Ws", start: 0, end: 90, dur: 98, len: 90,
-      note: "The video asks for 3 sets of 10 to 12. Yours is 2 × 5 a side. Make it smaller if your lower back starts lifting off the floor." },
+      id: "g_BYB0R-4Ws", start: 0, end: 33.7, dur: 97.96, len: 34,
+      note: "Make it smaller if your lower back starts lifting off the floor. Stop if it hurts your back or sends anything down your leg. Keep breathing." },
     { n: 9, strength: true, name: "Glute bridges", dose: "2 × 8 · 3s hold",
-      id: "0egdlgcgtUE", start: 0, end: 48.35, dur: 71, len: 48,
+      id: "8j9boZPcHX8", start: 27.6, end: 45.35, dur: 62.16, len: 18, noSubs: true,
       note: "Squeeze your glutes and hold 3 seconds at the top. Straight is enough, so don't arch. Stop if it hurts your back or sends anything down your leg." },
     { n: 10, strength: true, name: "Backpack Romanian deadlifts", dose: "2 × 8 · when ready",
-      id: "5bJEigM5iVg", start: 0, end: 396, dur: 431, len: 396,
-      note: "Watch this one to learn how a hinge should feel. Do not start the lift until you pass the checks listed in Reps. The video uses a barbell and lowers to the shins. Yours is a backpack, and it stops at the knees for now." },
+      id: "xdxevlAm4c4", start: 38.7, end: 59, dur: 62.27, len: 20,
+      note: "Do not start these until you pass the checks listed in the Reps app. Stop at a mild stretch, or when your hands reach your knees, even though the bag hangs lower. Take 3 seconds going down, slower than the video, and keep your back flat. If you get tingling, or pain in your back, buttock or below the knee, stop and go back to hinges with no weight." },
   ];
   const TOTAL = CLIPS[CLIPS.length - 1].n;
   const HOLD_MS = 2500;     // the next number and name show this long before the clip starts itself
   const NUDGE_MS = 3500;    // then, if nothing is playing, ask for a tap
   const QUIET_MS = 300;     // news from the player this soon after a change is about the old clip
   const API_WAIT_MS = 15000;
+  const SAME_LEN = 1;       // seconds. Ads often run 15, 20 or 30, close to the shorter clips
   const FIRST_HINT = 'Tap play once. The rest follow on their own.';
   const DEAD_HINT = 'The videos did not load. Check your connection and reload.';
 
@@ -254,7 +258,7 @@
   }
 
   function watchURL(c) {
-    return 'https://www.youtube.com/watch?v=' + c.id + (c.start ? '&t=' + Math.floor(c.start) + 's' : '');
+    return 'https://www.youtube.com/watch?v=' + c.id + (c.start ? '&t=' + Math.round(c.start) + 's' : '');
   }
 
   function range(c) {
@@ -425,6 +429,35 @@
     if (!finished) say('');
   }
 
+  // English subtitles for a clip in another language, and only for that clip.
+  // YouTube keeps them on for later clips, and for the next visit, so the page
+  // remembers that it turned them on and turns them off again. YouTube does not
+  // promise these calls. If they stop working the clip still plays, and its
+  // note says what to do without them.
+  function subtitles() {
+    const c = CLIPS[idx], want = !!c.subs;
+    if (!want && (c.noSubs || !subsOn())) return;   // turning them off waits for a clip that has some
+    try {
+      if (want) {
+        player.loadModule('captions');
+        player.setOption('captions', 'track', { languageCode: 'en' });
+      } else {
+        player.setOption('captions', 'track', {});   // off, and forgotten by YouTube too
+      }
+    } catch (e) {}
+    subsOn(want);
+  }
+  let subsHere = false;   // the same for this visit, in case storage does not keep it
+  function subsOn(set) {
+    if (set !== undefined) subsHere = set;
+    try {
+      if (set !== undefined) localStorage.setItem('routine-subs', set ? '1' : '');
+      return subsHere || localStorage.getItem('routine-subs') === '1';
+    } catch (e) {
+      return subsHere;
+    }
+  }
+
   // The player answers from memory, and for a moment after a change that
   // memory is still about the clip before. True while it names another clip.
   function stale() {
@@ -440,7 +473,7 @@
     let d;
     try { d = player.getDuration(); } catch (e) { return true; }
     if (typeof d !== 'number' || !(d > 0)) return true;
-    return Math.abs(d - CLIPS[idx].dur) < 3;
+    return Math.abs(d - CLIPS[idx].dur) < SAME_LEN;
   }
 
   // ---- the player --------------------------------------------------------
@@ -483,7 +516,7 @@
     madeIdx = idx;
     const vars = { playsinline: 1, rel: 0 };
     // These two take whole seconds only.
-    if (c.start) vars.start = Math.floor(c.start);
+    if (c.start) vars.start = Math.round(c.start);
     if (c.end) vars.end = Math.ceil(c.end);
     player = new YT.Player('player', {
       width: '100%',
@@ -514,7 +547,7 @@
     if (s !== 1 && s !== 3) { lastT = 0; return; }
     if (s === 1 && !sawPlaying) markPlaying();
     const c = CLIPS[idx];
-    if (typeof t !== 'number' || typeof d !== 'number' || Math.abs(d - c.dur) >= 3) return;
+    if (typeof t !== 'number' || typeof d !== 'number' || Math.abs(d - c.dur) >= SAME_LEN) return;
     const end = c.end || d;
     // Some visits get YouTube's other player, the one for Shorts. It starts a
     // clip over instead of ending it, and does not always say so. The clock
@@ -523,7 +556,7 @@
     // While it loads only going back counts, so scrubbing to the end and back is no restart.
     if (s !== 1) { lastT = Math.min(lastT, t); return; }
     if (!inRange) {
-      if (t >= c.start - 3 && t < end - 0.5) inRange = true;
+      if (t >= c.start - 3 && t < end - 0.5) { inRange = true; subtitles(); }
       return;
     }
     lastT = t;
